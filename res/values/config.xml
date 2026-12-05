@@ -1,0 +1,5 @@
+<resources>
+    <!-- Empty by default. Local HTTP exceptions also require a network-security-config domain entry. -->
+    <string name="http_allowed_host" translatable="false"></string>
+    <integer name="http_allowed_port">3001</integer>
+</resources>

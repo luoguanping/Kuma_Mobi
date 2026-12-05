@@ -1,6 +1,17 @@
 # Kuma Viewer / Kuma 查看器
 
-轻量 Android 专用浏览器，使用现有 Uptime Kuma 页面和登录，查看监控状态、延迟和历史。非 Uptime Kuma 官方客户端。
+Android 与 iOS 的轻量 Uptime Kuma 查看器，使用现有 Kuma 页面和登录。非 Uptime Kuma 官方客户端。
+
+## 平台入口
+
+| 平台 | 源码 | 安装与状态 |
+| --- | --- | --- |
+| Android 8.0+ | 仓库根目录 | [下载已签名 APK](https://github.com/luoguanping/Kuma_Mobi/releases/tag/v1.0.0)；构建和地址策略测试通过 |
+| iOS 16+ / iPadOS 16+ | [ios/](ios/) | [Xcode 自用安装说明](ios/README.md)；源码工程，无 IPA、TestFlight 或 App Store 分发版本 |
+
+iOS 可使用免费 Apple 账号签名到自己的设备，需定期重新安装；具体步骤及验证范围见 iOS 文档。两端默认均需用户自行填写 HTTPS Kuma 地址，不包含部署凭据。
+
+以下为 Android 版说明。
 
 ## 功能
 
@@ -51,7 +62,7 @@ adb install dist/Kuma-Viewer-debug.apk
 
 `--debug` 使用本机生成的开发签名，不是发布签名；开发密钥保存在被忽略的 `.signing/`。这里的 debug 指开发签名，不会启用 WebView 调试接口。默认构建不会生成任何密钥。输出目录不属于源码发布内容。
 
-CI 工作流执行地址策略测试与未签名构建，不上传 APK、不使用部署凭据、不自动发布 Release。CI 尚需在你自己的 GitHub 仓库运行验证。
+CI 工作流执行地址策略测试与未签名构建，不上传 APK、不使用部署凭据、不自动发布 Release。Android CI 已通过；后续提交结果以 GitHub Actions 为准。
 
 ## HTTP 私网部署
 
@@ -66,7 +77,9 @@ res/                        # 通用资源
 tests/                      # 独立 JVM 地址策略测试
 docs/                       # 本地部署与发布说明
 build.py                    # SDK 命令行构建
-.github/workflows/check.yml  # 构建检查
+.github/workflows/check.yml  # Android 构建检查
+ios/                        # iOS 自用测试工程
+.github/workflows/ios-check.yml # iOS 测试与模拟器构建
 ```
 
 包名 `org.example.kumaviewer` 是通用示例命名空间。正式分发前改为自己控制的命名空间，并同步清单、Java 包、源码路径、测试与构建脚本。它不会覆盖具有不同包名的私人版本，也不会继承私人版本登录数据。

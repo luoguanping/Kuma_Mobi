@@ -1,0 +1,23 @@
+name: iOS checks
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-check.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test address policy and validate project
+        run: sh ios/test.sh
+      - name: Build for iOS Simulator without signing
+        run: sh ios/build-ios.sh
